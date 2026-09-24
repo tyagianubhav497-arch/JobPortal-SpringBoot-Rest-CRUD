@@ -1,0 +1,29 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    networks:
+      - new-networks
+    volumes:
+      - postgres-s-data:/var/lib/postgresql/data
+
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: bandarvslynx
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    networks:
+      - new-networks
+    volumes:
+      - postgres-s-data:/var/lib/postgresql/data
+
+networks:
+  new-networks:
+    driver: bridge
+
+volumes:
+  postgres-s-data:

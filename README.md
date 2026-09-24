@@ -1,62 +1,70 @@
 # Job Portal Application
 
-A backend-focused Job Portal application built using Spring Boot, Spring Data JPA, Hibernate, and PostgreSQL. The project exposes RESTful APIs for managing job postings and performing keyword-based searches, while a React.js frontend is used for consuming these APIs.
+A backend-focused Job Portal application built using Spring Boot, Spring Data JPA, Hibernate, Spring Security, and PostgreSQL. It provides REST APIs for managing and searching job postings, with a React.js frontend.
 
 ## Features
 
-- Create new job postings
-- View all available jobs
-- Update existing job postings
-- Delete job postings
-- Search jobs using keywords
-- REST API based architecture
-- Persistent data storage using PostgreSQL
+* Job post CRUD operations
+* Keyword-based job search
+* RESTful APIs
+* PostgreSQL persistence
+* JWT-based Authentication and Authorization
+* BCrypt password encryption
+* Stateless authentication
+* Dockerized backend
 
 ## Tech Stack
 
-### Backend
-- Java
-- Spring Boot
-- Spring Data JPA
-- Hibernate
-- REST APIs
-- PostgreSQL
+**Backend:** Java, Spring Boot, Spring Data JPA, Hibernate, Spring Security, REST APIs, PostgreSQL
 
-### Frontend
-- React.js
-- Axios
-- React Router
-- Material UI
+**Frontend:** React.js, Axios, React Router, Material UI
+
+**DevOps:** Docker, Docker Compose, Dockerfile
+
+## Security
+
+* JWT-based Authentication and Authorization
+* Spring Security integration
+* Custom `UserDetailsService` with `UserPrincipal`
+* `DaoAuthenticationProvider` for authentication
+* BCrypt password hashing
+* Stateless session management
+* Protected REST API endpoints
+
+## Dockerization
+
+The Spring Boot backend is containerized using Docker.
+
+* Dockerfile for building the application image
+* Docker Compose for managing application and database services
+* Containerized backend execution
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/jobPosts` | Retrieve all job posts |
-| GET | `/jobPost/{id}` | Retrieve a job post by ID |
-| GET | `/jobPosts/keyword/{keyword}` | Search job posts using keywords |
-| POST | `/jobPost` | Create a new job post |
-| PUT | `/jobPost` | Update an existing job post |
-| DELETE | `/jobPost/{id}` | Delete a job post |
+| Method | Endpoint                      | Description       |
+| ------ | ----------------------------- | ----------------- |
+| GET    | `/jobPosts`                   | Get all job posts |
+| GET    | `/jobPost/{id}`               | Get job by ID     |
+| GET    | `/jobPosts/keyword/{keyword}` | Search jobs       |
+| POST   | `/jobPost`                    | Create job        |
+| PUT    | `/jobPost`                    | Update job        |
+| DELETE | `/jobPost/{id}`               | Delete job        |
 
 ## Learning Outcomes
 
-This project helped me gain practical experience in:
-
-- Designing and developing RESTful APIs using Spring Boot
-- Implementing CRUD operations using Spring Data JPA and Hibernate
-- Integrating PostgreSQL with Spring Boot applications
-- Handling JSON data exchange between frontend and backend
-- Building and consuming APIs in a full-stack environment
-- Debugging API requests and entity mapping issues
+* REST API development with Spring Boot
+* JPA/Hibernate and PostgreSQL integration
+* JWT authentication with Spring Security
+* Password encryption using BCrypt
+* Stateless API security
+* Docker and Docker Compose
+* API testing and debugging
 
 ## Future Improvements
 
-- JWT Authentication and Authorization
-- Role-based access control
-- Pagination and sorting support
-- Docker containerization
-- Cloud deployment
+* Role-based access control
+* Pagination and sorting
+* Cloud deployment
 
 ## Author
 
